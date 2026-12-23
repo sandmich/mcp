@@ -48,11 +48,8 @@ export const ManagedPolicy = z.object({
   description: z.string().default(''),
   enabled: z.boolean(),
   alert_type: z.string(),
-  // Sent back on the disable PUT: a null or empty value is left out rather than echoed.
-  filters: z
-    .record(z.string(), z.unknown())
-    .nullish()
-    .transform((filters) => (filters && Object.keys(filters).length ? filters : undefined)),
+  // No `filters`: the disable PUT leaves them out, so filters Cloudflare
+  // accepted once and refuses later can't stop unsubscribe or the sweep.
   mechanisms: z.object({ webhooks: z.array(z.object({ id: z.string() })).default([]) })
 })
 export type ManagedPolicy = z.infer<typeof ManagedPolicy>
